@@ -31,7 +31,7 @@ export async function POST(
       if (current) {
         await supabase
           .from('resources')
-          .update({ [field]: (current[field] || 0) + 1 })
+          .update({ [field]: ((current as Record<string, number>)[field] || 0) + 1 })
           .eq('id', params.id);
       }
     }
